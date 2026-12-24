@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Für Papi</title>
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="Für Papi">
+<meta property="og:description" content="Bitte im Dunkeln aufmachen.">
+<meta name="theme-color" content="#0b2226">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap">
+<style>
+:root{color-scheme:dark;--glow:#ffdf9a;--b:.75;--red:#b3202c;--ink:#1b2a2a;--page:#fffdf6;--light:#fff3d2}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:#0b2226}
+body{color:var(--light);font:17px/1.5 Literata,Georgia,serif;overflow-x:clip}
+h1,h2{font:400 clamp(34px,9.5vw,50px)/1.05 Gloock,Georgia,serif;margin:0;text-wrap:balance}
+h1:focus,h2:focus{outline:0}
+p{margin:0}
+button{font:600 17px/1 Literata,Georgia,serif;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.scene{position:relative;min-height:100vh;min-height:100dvh;overflow:hidden;display:flex;flex-direction:column;align-items:center;isolation:isolate}
+.bg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.go{min-height:52px;padding:0 28px;border:0;border-radius:26px;background:var(--red);color:#fff;box-shadow:0 4px 0 #6d0f19}
+.go:active{transform:translateY(3px);box-shadow:0 1px 0 #6d0f19}
+
+/* Zimmer */
+#room{padding:36px 20px 28px}
+#room .say{width:min(100%,400px);min-height:150px;padding-right:76px;position:relative;z-index:5}
+#room .say p{margin-top:10px}
+.dark{position:absolute;inset:0;background:#030b10;opacity:.86;transition:opacity .5s;z-index:2;pointer-events:none}
+.on .dark{opacity:calc(.5 - var(--b)*.5)}
+.halo{position:absolute;left:50%;top:50%;width:900px;height:900px;margin:-450px;border-radius:50%;background:radial-gradient(circle,var(--glow),transparent 66%);opacity:0;z-index:1;pointer-events:none;transition:opacity .5s}
+.on .halo{opacity:calc(var(--b)*.6)}
+#cord{position:absolute;top:0;left:calc(50% + min(50vw,220px) - 78px);width:64px;height:250px;border:0;background:none;padding:0;z-index:6;touch-action:none;transform:translateY(calc(-50px + var(--pull,0px)));transition:transform .35s cubic-bezier(.3,1.8,.5,1)}
+#cord.drag{transition:none}
+#cord svg{display:block;width:64px;height:250px}
+.off #cord{animation:sway 2.6s ease-in-out infinite;transform-origin:50% 0}
+@keyframes sway{0%,100%{rotate:-2.5deg}50%{rotate:2.5deg}}
+.book{position:relative;width:min(100%,350px);margin-top:auto;perspective:1200px;z-index:1}
+.on .book{z-index:3}
+.under,.leaf{background:var(--page);color:var(--ink);border-radius:4px 10px 10px 4px}
+.under{position:absolute;inset:0;box-shadow:0 0 0 7px #7d1822,0 22px 0 -4px rgba(0,0,0,.35)}
+.leaf{position:relative;padding:74px 26px 26px 30px;min-height:330px;transform-origin:0 50%;transition:transform .9s ease-in,background .3s;background:linear-gradient(90deg,#d9d2c0,transparent 26px),color-mix(in srgb,var(--glow) calc(var(--b)*34%),#fffdf6)}
+.turn .leaf{transform:rotateY(-115deg)}
+.leaf h2{font-size:33px}
+.leaf p{margin-top:12px}
+.leaf .when{font-weight:600;color:#8f1622}
+.lamp{position:absolute;left:50%;top:-92px;width:190px;height:150px;margin-left:-60px;z-index:4;pointer-events:none}
+.beam{opacity:0;transition:opacity .4s}.on .beam{opacity:calc(.2 + var(--b)*.6)}
+.words{opacity:.12;transition:opacity .5s}.on .words{opacity:1}
+.panel{width:min(100%,350px);margin-top:30px;z-index:5;display:grid;gap:10px;justify-items:center;transition:opacity .5s .5s}
+.off .panel{opacity:0;visibility:hidden}
+.row{display:flex;align-items:center;justify-content:space-between;width:100%;gap:8px}
+.row>span{font-size:15px;width:76px}
+.row div{display:flex}
+.row button{width:48px;height:44px;border:0;background:none;padding:0;display:grid;place-items:center}
+.row i{display:block;border-radius:50%;width:28px;height:28px;background:var(--k);border:2px solid #0b2226;box-shadow:0 0 0 1px transparent}
+.row [aria-pressed=true] i{box-shadow:0 0 0 3px #fff}
+.panel .go{margin-top:8px}
+
+/* Theater */
+#stage{padding:34px 18px 30px;background:#0d3a2e;animation:in .8s}
+@keyframes in{from{opacity:0}}
+#stage .top{text-align:center;max-width:420px;z-index:3;min-height:136px}
+#stage .top p{margin-top:10px}
+.cur{transition:transform 1.9s cubic-bezier(.6,0,.2,1)}
+.open .cl{transform:translateX(-330px)}.open .cr{transform:translateX(330px)}
+.mid{width:min(100%,360px);display:grid;gap:14px;margin:auto 0;z-index:2}
+.ticket{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 82px;background:var(--page);color:var(--ink);border-radius:8px;opacity:0;transform:translateY(-60px) rotate(-7deg);-webkit-mask:radial-gradient(circle 9px at calc(100% - 82px) 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 9px at calc(100% - 82px) 100%,#0000 98%,#000) bottom/100% 51% no-repeat;mask:radial-gradient(circle 9px at calc(100% - 82px) 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 9px at calc(100% - 82px) 100%,#0000 98%,#000) bottom/100% 51% no-repeat}
+.open .ticket{opacity:1;transform:rotate(-1.6deg);transition:opacity .5s 1.3s,transform .8s 1.3s cubic-bezier(.2,1.5,.5,1)}
+.open .ticket+.ticket{transform:rotate(1.4deg);transition-delay:1.7s}
+.ticket>div{padding:13px 8px 13px 16px;font-size:14px;line-height:1.4}
+.ticket b{display:block;font:400 25px/1.1 Gloock,Georgia,serif;margin-bottom:5px}
+.ticket .stub{border-left:2px dashed #b9c4b8;background:#0f5a41;color:#fff;text-align:center;padding:13px 4px;border-radius:0 8px 8px 0;display:grid;align-content:center}
+.stub strong{font:400 36px/1 Gloock,Georgia,serif}
+.drinks{display:none;width:min(100%,360px);z-index:3;text-align:center}
+.cheers .drinks{display:block}
+.drinks svg{display:block;width:100%;height:auto;max-height:190px}
+.cheers .drinks g.d{animation:pop .7s cubic-bezier(.2,1.5,.5,1) both;animation-delay:calc(var(--i)*.13s)}
+@keyframes pop{from{transform:translateY(170px)}}
+.drinks p{font-size:15px;margin-top:8px}
+.end{margin-top:18px;z-index:3;min-height:56px;text-align:center}
+.end .quiet{border:0;background:#0b2f26;color:#fff3d2;border-radius:22px;padding:0 22px;min-height:44px;font-size:15px}
+@media(max-height:720px){#room{padding:20px 20px 16px}#room .say{min-height:112px}.leaf{min-height:0;padding:52px 22px 18px 28px}.leaf h2{font-size:29px}.leaf p{margin-top:8px;font-size:16px}.panel{margin-top:16px;gap:2px}#stage{padding:18px 18px 14px}#stage .top{min-height:88px}#stage .top p{margin-top:4px}.ticket>div{padding-block:8px}.drinks svg{max-height:140px}.end{margin-top:8px}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<section id="room" class="scene off" style="--b:.75">
+  <svg class="bg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs><linearGradient id="nt" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#16355c"/><stop offset="1" stop-color="#3f6d8e"/></linearGradient></defs>
+    <path fill="#245a58" d="M0 0h1200v800H0z"/>
+    <g fill="#2b6662"><path d="M60 0h50v800H60zM200 0h50v800h-50zM340 0h50v800h-50zM480 0h50v800h-50zM620 0h50v800h-50zM760 0h50v800h-50zM900 0h50v800h-50zM1040 0h50v800h-50z"/></g>
+    <path fill="#e8dcc0" d="M432 168h220v232H432z"/><path fill="url(#nt)" d="M444 180h196v208H444z"/>
+    <circle cx="590" cy="226" r="20" fill="#fff6d8"/><path fill="#eaf3f5" d="M444 352q52-34 104-8t92-12v56H444z"/>
+    <path fill="#17463f" d="M486 356l24-66 24 66z"/><g fill="#fff" id="flakes"></g>
+    <path fill="#e8dcc0" d="M538 180h8v208h-8zM444 280h196v8H444zM424 396h236v14H424z"/>
+    <path fill="#6b3a26" d="M150 470q0-54 54-54h792q54 0 54 54v330H150z"/><path fill="#84492f" d="M176 486q0-44 44-44h760q44 0 44 44v60H176z"/>
+    <path fill="#f1eadb" d="M240 500q170-44 340 0 20 50 0 104H240q-22-54 0-104z"/><path fill="#fffaf0" d="M620 500q170-44 340 0 20 50 0 104H620q-22-54 0-104z"/>
+    <path fill="#b3202c" d="M110 600q490-70 980 0v200H110z"/><path fill="#fffaf0" d="M110 600q490-70 980 0v34q-490-70-980 0z"/>
+    <g stroke="#8f1622" stroke-width="10" fill="none"><path d="M260 620q-20 90-40 180M430 598q-6 100-20 202M770 598q6 100 20 202M940 620q20 90 40 180M110 720q490-70 980 0"/></g>
+  </svg>
+  <div class="halo"></div><div class="dark"></div>
+  <div class="say" aria-live="polite"><h1 id="t1" tabindex="-1">Papi, schon wieder im Dunkeln?</h1><p id="s1">Zieh einmal an der Schnur.</p></div>
+  <button id="cord" aria-label="An der Schnur ziehen und Licht einschalten"><svg viewBox="0 0 64 250" aria-hidden="true"><path d="M32 0v202" stroke="#ffe9b0" stroke-width="3"/><path d="M24 200h16l6 34q-14 10-28 0z" fill="#ffcf5c"/><path d="M24 200h7l-3 38q-6-1-10-4z" fill="#fff0bd"/></svg></button>
+  <div class="book"><div class="under"></div>
+    <div class="leaf"><div class="words"><h2>Deine neue Leselampe</h2><p>Zum Anklemmen direkt am Buch. Ab jetzt ist es egal, wie schlecht das Licht beim Bett ist.</p><p class="when">Sie kommt am Montag, 28.&nbsp;Dezember.</p></div></div>
+    <svg class="lamp" viewBox="0 0 190 150" aria-hidden="true"><path class="beam" d="M22 52L-60 150h200L66 40z" fill="var(--glow)"/><path d="M142 104C176 30 110 4 62 32" fill="none" stroke="#10181a" stroke-width="9" stroke-linecap="round"/><path d="M142 104C176 30 110 4 62 32" fill="none" stroke="#4d5c5e" stroke-width="3" stroke-linecap="round"/><rect x="118" y="88" width="48" height="42" rx="8" fill="#10181a"/><rect x="124" y="93" width="36" height="7" rx="3" fill="#4d5c5e"/><g transform="rotate(-20 44 42)"><rect x="8" y="30" width="72" height="20" rx="10" fill="#10181a"/><rect x="14" y="44" width="60" height="7" rx="3.5" fill="var(--glow)"/></g></svg>
+  </div>
+  <div class="panel">
+    <div class="row"><span>Lichtfarbe</span><div id="cols"></div></div>
+    <div class="row"><span>Helligkeit</span><div id="bris"></div></div>
+    <button class="go" id="next">Umblättern</button>
+  </div>
+</section>
+
+<section id="stage" class="scene" hidden>
+  <svg class="bg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#0c2f3c"/><stop offset="1" stop-color="#2d7a6b"/></linearGradient><linearGradient id="sp" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff0b8" stop-opacity=".75"/><stop offset="1" stop-color="#fff0b8" stop-opacity=".12"/></linearGradient></defs>
+    <path fill="url(#sky)" d="M0 0h1200v800H0z"/>
+    <g fill="#17594a"><circle cx="90" cy="330" r="190"/><circle cx="330" cy="240" r="150"/><circle cx="860" cy="250" r="160"/><circle cx="1110" cy="320" r="200"/></g>
+    <path fill="#0a3529" d="M380 190h440v500H380z"/><path fill="#fff0b8" opacity=".16" d="M600 0L400 700h400z"/>
+    <path fill="url(#sp)" d="M588 0h24l130 700H458z"/>
+    <path fill="#8a5a34" d="M300 690h600l60 110H240z"/><path fill="#a87245" d="M300 690h600l8 16H292z"/><ellipse cx="600" cy="722" rx="150" ry="20" fill="#ffe9a8" opacity=".8"/>
+    <g class="cur cl" id="cl"></g><g class="cur cr" id="cr"></g>
+    <g fill="#0b3b2e"><circle cx="200" cy="560" r="150"/><circle cx="1000" cy="560" r="150"/><path d="M185 600h30v200h-30zM985 600h30v200h-30z"/></g>
+    <path d="M0 150q300 90 600 0t600 0" transform="translate(0 60)" fill="none" stroke="#0a2622" stroke-width="3"/><g id="bulbs" fill="#ffe08a"></g>
+  </svg>
+  <div class="top" aria-live="polite"><h2 id="t2" tabindex="-1">Licht kann noch mehr</h2><p id="s2">Da ist noch etwas für dich und Mami.</p></div>
+  <div class="mid" id="mid" aria-hidden="true"></div>
+  <div class="drinks"><svg viewBox="0 0 360 180" role="img" aria-label="Zwei Apfelsäfte, ein Eistee Cassis und zwei Mineralwasser" id="dr"></svg><p>2 Bio-Apfelsäfte, 1 Eistee Cassis und 2 prickelnde Römerquelle sind schon bestellt.</p></div>
+  <div class="end"><button class="go" id="act">Vorhang auf</button></div>
+</section>
+<script>
+{
+const $=i=>document.getElementById(i),room=$('room'),stage=$('stage'),cord=$('cord');
+const cols=[['Bernstein','#ffb04a'],['Warm','#ffd27a'],['Sanft','#ffdf9a'],['Neutral','#fff4d6'],['Tageslicht','#dff0ff']];
+$('cols').innerHTML=cols.map((c,i)=>`<button aria-label="${c[0]}" aria-pressed="${i==2}" data-i="${i}"><i style="--k:${c[1]}"></i></button>`).join('');
+$('bris').innerHTML=[1,2,3,4,5].map(n=>`<button aria-label="Stufe ${n}" aria-pressed="${n==4}" data-i="${n}"><i style="--k:#fff3d2;width:${9+n*4}px;height:${9+n*4}px"></i></button>`).join('');
+const pick=(id,fn)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;for(const x of $(id).children)x.setAttribute('aria-pressed',x===b);fn(+b.dataset.i);click(900)});
+pick('cols',i=>room.style.setProperty('--glow',cols[i][1]));
+pick('bris',n=>room.style.setProperty('--b',[0,.2,.38,.56,.75,1][n]));
+$('flakes').innerHTML=[[470,210],[505,250],[560,205],[575,300],[620,270],[480,310],[610,330],[530,225]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3"/>`).join('');
+$('bulbs').innerHTML=Array.from({length:25},(_,i)=>{const x=i*50,t=(x%600)/600,s=x<600?1:-1;return `<circle cx="${x}" cy="${218+s*180*t*(1-t)}" r="7"/>`}).join('');
+const folds=x=>Array.from({length:6},(_,i)=>`<path fill="${i%2?'#9c1824':'#c42a36'}" d="M${x+i*50} 150h51v545q-25 12-51 0z"/>`).join('');
+$('cl').innerHTML=folds(300);$('cr').innerHTML=folds(600);
+$('mid').innerHTML=[['Papi',7],['Mami',8]].map(([w,p])=>`<div class="ticket"><div><b>Alex Kristan</b>Theater im Park am Belvedere<br>Donnerstag, 16. September 2027<br>19.30 Uhr, Block J, Reihe 32</div><div class="stub"><span>${w}</span><strong>${p}</strong><span>Platz</span></div></div>`).join('');
+const bottle=(x,c,l,i,cap)=>`<g class="d" style="--i:${i}"><path fill="${c}" d="M${x+17} 22h16v28q15 12 15 32v82q0 10-10 10H${x+12}q-10 0-10-10V82q0-20 15-32z"/><path fill="#fff" opacity=".35" d="M${x+9} 84q0-14 8-22v100h-8z"/><path fill="#fffdf6" d="M${x+2} 96h46v42H${x+2}z"/><path fill="${cap}" d="M${x+15} 12h20v14H${x+15}z"/><text x="${x+25}" y="121" text-anchor="middle" font-size="13" font-family="Literata,serif" fill="#1b2a2a">${l}</text></g>`;
+$('dr').innerHTML=[['#e5a02c','Apfel','#0f5a41'],['#7fc4d6','Wasser','#1d5f8a'],['#8c2456','Cassis','#2d1020'],['#7fc4d6','Wasser','#1d5f8a'],['#e5a02c','Apfel','#0f5a41']].map((d,i)=>bottle(20+i*67,d[0],d[1],i,d[2])).join('');
+
+let ac;
+function click(f){try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=f;g.gain.setValueAtTime(.06,ac.currentTime);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+.05);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+.06)}catch{}}
+function light(){
+  const on=room.classList.toggle('on');room.classList.toggle('off',!on);click(on?620:420);
+  cord.setAttribute('aria-label',on?'Licht ausschalten':'An der Schnur ziehen und Licht einschalten');
+  $('t1').textContent=on?'Frohe Weihnachten, Papi!':'Papi, schon wieder im Dunkeln?';
+  $('s1').textContent=on?'':'Zieh einmal an der Schnur.';
+}
+let y0=null,pulled=0,skip=false;
+cord.addEventListener('pointerdown',e=>{y0=e.clientY;pulled=0;cord.setPointerCapture(e.pointerId);cord.classList.add('drag')});
+cord.addEventListener('pointermove',e=>{if(y0===null)return;pulled=Math.max(0,Math.min(80,e.clientY-y0));cord.style.setProperty('--pull',pulled+'px')});
+const drop=()=>{if(y0===null)return;y0=null;cord.classList.remove('drag');cord.style.setProperty('--pull','0px');if(pulled>30){skip=true;light();setTimeout(()=>skip=false,60)}};
+cord.addEventListener('pointerup',drop);cord.addEventListener('pointercancel',drop);
+cord.addEventListener('click',()=>{if(skip)return;cord.style.setProperty('--pull','45px');setTimeout(()=>cord.style.setProperty('--pull','0px'),150);light()});
+
+$('next').addEventListener('click',()=>{room.classList.add('turn');setTimeout(()=>{room.hidden=true;stage.hidden=false;scrollTo(0,0);$('t2').focus()},850)});
+let step=0;
+$('act').addEventListener('click',()=>{
+  click(500);step++;
+  if(step===1){stage.classList.add('open');$('mid').removeAttribute('aria-hidden');$('t2').textContent='Ein Abend zu zweit';$('s2').textContent='Du und Mami bei Alex Kristan, unter freiem Himmel.';$('act').textContent='Und zu trinken?'}
+  else if(step===2){stage.classList.add('cheers');$('t2').textContent='Prost, ihr zwei!';$('s2').textContent='Frohe Weihnachten, euer Vincent';$('act').textContent='Nochmal auspacken';$('act').className='quiet'}
+  else{step=0;stage.classList.remove('open','cheers');stage.hidden=true;room.hidden=false;room.classList.remove('turn');if(room.classList.contains('on'))light();$('t2').textContent='Licht kann noch mehr';$('s2').textContent='Da ist noch etwas für dich und Mami.';$('act').textContent='Vorhang auf';$('act').className='go';$('mid').setAttribute('aria-hidden','true');scrollTo(0,0);$('t1').focus()}
+});
+}
+</script>
+</body>
+</html>
