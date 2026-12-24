@@ -166,22 +166,28 @@ function light(){
   $('s1').textContent=on?'':'Zieh einmal an der Schnur.';
 }
 let y0=null,pulled=0,skip=false;
-cord.addEventListener('pointerdown',e=>{y0=e.clientY;pulled=0;cord.setPointerCapture(e.pointerId);cord.classList.add('drag')});
+cord.addEventListener('pointerdown',e=>{y0=e.clientY;pulled=0;if(e.pointerType==='mouse')cord.setPointerCapture(e.pointerId);cord.classList.add('drag')});
 cord.addEventListener('pointermove',e=>{if(y0===null)return;pulled=Math.max(0,Math.min(80,e.clientY-y0));cord.style.setProperty('--pull',pulled+'px')});
 const drop=()=>{if(y0===null)return;y0=null;cord.classList.remove('drag');cord.style.setProperty('--pull','0px');if(pulled>30){skip=true;light();setTimeout(()=>skip=false,60)}};
 cord.addEventListener('pointerup',drop);cord.addEventListener('pointercancel',drop);
 cord.addEventListener('click',()=>{if(skip)return;cord.style.setProperty('--pull','45px');setTimeout(()=>cord.style.setProperty('--pull','0px'),150);light()});
 
 let busy=false;
+// iPhone-Safari verschluckt nach einer Ziehgeste den ersten click, darum zusaetzlich auf pointerup reagieren
+const press=(el,fn)=>{let d=null,last=0;
+  el.addEventListener('pointerdown',e=>{d=e.pointerType==='touch'?[e.clientX,e.clientY]:null});
+  el.addEventListener('pointercancel',()=>d=null);
+  el.addEventListener('pointerup',e=>{if(d&&Math.hypot(e.clientX-d[0],e.clientY-d[1])<14){last=Date.now();fn()}d=null});
+  el.addEventListener('click',()=>{if(Date.now()-last>700)fn()})};
 const go=(fn)=>{busy=true;$('fade').classList.add('full');setTimeout(()=>{fn();scrollTo(0,0);setTimeout(()=>{$('fade').classList.remove('full');busy=false},250)},950)};
 const page=n=>{room.classList.toggle('turn',n===2);$('p1').setAttribute('aria-hidden',n===2);$('p2').setAttribute('aria-hidden',n!==2);$('next').textContent=n===2?'Licht auf die Bühne':'Umblättern'};
-$('next').addEventListener('click',()=>{
+press($('next'),()=>{
   if(busy)return;
   if(!room.classList.contains('turn')){busy=true;page(2);setTimeout(()=>busy=false,1200);return}
   click(420);go(()=>{room.hidden=true;stage.hidden=false;$('t2').focus({preventScroll:true})});
 });
 let step=0;
-$('act').addEventListener('click',()=>{
+press($('act'),()=>{
   if(busy)return;click(500);step++;
   if(step===1){stage.classList.add('open');$('mid').removeAttribute('aria-hidden');$('t2').textContent='Ein Abend zu zweit';$('s2').textContent='Du und Mami bei Alex Kristan, unter freiem Himmel.';$('act').textContent='Und zu trinken?'}
   else if(step===2){stage.classList.add('cheers');$('t2').textContent='Prost, ihr zwei!';$('s2').textContent='Frohe Weihnachten, euer Vincent';$('act').textContent='Nochmal auspacken';$('act').className='quiet'}
