@@ -32,8 +32,9 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 #room .say p{margin-top:10px}
 .dark{position:absolute;inset:0;background:#030b10;opacity:.86;transition:opacity .5s;z-index:2;pointer-events:none}
 .on .dark{opacity:calc(.5 - var(--b)*.5)}
+#room::before{content:"";position:absolute;inset:0 0 auto;height:330px;background:linear-gradient(#0a2a2e 45%,transparent);z-index:2;pointer-events:none}
 .halo{position:absolute;left:50%;top:50%;width:900px;height:900px;margin:-450px;border-radius:50%;background:radial-gradient(circle,var(--glow),transparent 66%);opacity:0;z-index:1;pointer-events:none;transition:opacity .5s}
-.on .halo{opacity:calc(var(--b)*.6)}
+.on .halo{opacity:calc(var(--b)*.45)}
 #cord{position:absolute;top:0;left:calc(50% + min(50vw,220px) - 78px);width:64px;height:250px;border:0;background:none;padding:0;z-index:6;touch-action:none;transform:translateY(calc(-50px + var(--pull,0px)));transition:transform .35s cubic-bezier(.3,1.8,.5,1)}
 #cord.drag{transition:none}
 #cord svg{display:block;width:64px;height:250px}
@@ -43,8 +44,13 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .on .book{z-index:3}
 .under,.leaf{background:var(--page);color:var(--ink);border-radius:4px 10px 10px 4px}
 .under{position:absolute;inset:0;box-shadow:0 0 0 7px #7d1822,0 22px 0 -4px rgba(0,0,0,.35)}
-.leaf{position:relative;padding:74px 26px 26px 30px;min-height:330px;transform-origin:0 50%;transition:transform .9s ease-in,background .3s;background:linear-gradient(90deg,#d9d2c0,transparent 26px),color-mix(in srgb,var(--glow) calc(var(--b)*34%),#fffdf6)}
-.turn .leaf{transform:rotateY(-115deg)}
+.leaf{position:relative;padding:74px 26px 26px 30px;min-height:330px;transform-origin:0 50%;transition:transform 1.2s cubic-bezier(.45,0,.3,1),background .3s;background:linear-gradient(90deg,#d9d2c0,transparent 26px),color-mix(in srgb,var(--glow) calc(var(--b)*34%),#fffdf6)}
+.leaf{-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.turn .leaf{transform:rotateY(-180deg)}
+.under{padding:74px 26px 26px 30px;background:linear-gradient(90deg,#d9d2c0,transparent 26px),#fff6dc}
+.under h2{font-size:33px}.under p{margin-top:12px}
+#fade{position:fixed;inset:0;background:#030b10;opacity:0;pointer-events:none;transition:opacity .9s;z-index:20}
+#fade.full{opacity:1;pointer-events:auto}
 .leaf h2{font-size:33px}
 .leaf p{margin-top:12px}
 .leaf .when{font-weight:600;color:#8f1622}
@@ -62,8 +68,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .panel .go{margin-top:8px}
 
 /* Theater */
-#stage{padding:34px 18px 30px;background:#0d3a2e;animation:in .8s}
-@keyframes in{from{opacity:0}}
+#stage{padding:34px 18px 30px;background:#0d3a2e;}
 #stage .top{text-align:center;max-width:420px;z-index:3;min-height:136px}
 #stage .top p{margin-top:10px}
 .cur{transition:transform 1.9s cubic-bezier(.6,0,.2,1)}
@@ -84,7 +89,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .drinks p{font-size:15px;margin-top:8px}
 .end{margin-top:18px;z-index:3;min-height:56px;text-align:center}
 .end .quiet{border:0;background:#0b2f26;color:#fff3d2;border-radius:22px;padding:0 22px;min-height:44px;font-size:15px}
-@media(max-height:720px){#room{padding:20px 20px 16px}#room .say{min-height:112px}.leaf{min-height:0;padding:52px 22px 18px 28px}.leaf h2{font-size:29px}.leaf p{margin-top:8px;font-size:16px}.panel{margin-top:16px;gap:2px}#stage{padding:18px 18px 14px}#stage .top{min-height:88px}#stage .top p{margin-top:4px}.ticket>div{padding-block:8px}.drinks svg{max-height:140px}.end{margin-top:8px}}
+@media(max-height:720px){#room{padding:20px 20px 16px}#room .say{min-height:112px}.leaf{min-height:0;padding:52px 22px 18px 28px}.under{padding:52px 22px 18px 28px}.leaf h2,.under h2{font-size:29px}.leaf p,.under p{margin-top:8px;font-size:16px}.panel{margin-top:16px;gap:2px}#stage{padding:18px 18px 14px}#stage .top{min-height:88px}#stage .top p{margin-top:4px}.ticket>div{padding-block:8px}.drinks svg{max-height:140px}.end{margin-top:8px}}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -106,8 +111,8 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
   <div class="halo"></div><div class="dark"></div>
   <div class="say" aria-live="polite"><h1 id="t1" tabindex="-1">Papi, schon wieder im Dunkeln?</h1><p id="s1">Zieh einmal an der Schnur.</p></div>
   <button id="cord" aria-label="An der Schnur ziehen und Licht einschalten"><svg viewBox="0 0 64 250" aria-hidden="true"><path d="M32 0v202" stroke="#ffe9b0" stroke-width="3"/><path d="M24 200h16l6 34q-14 10-28 0z" fill="#ffcf5c"/><path d="M24 200h7l-3 38q-6-1-10-4z" fill="#fff0bd"/></svg></button>
-  <div class="book"><div class="under"></div>
-    <div class="leaf"><div class="words"><h2>Deine neue Leselampe</h2><p>Zum Anklemmen direkt am Buch. Ab jetzt ist es egal, wie schlecht das Licht beim Bett ist.</p><p class="when">Sie kommt am Montag, 28.&nbsp;Dezember.</p></div></div>
+  <div class="book"><div class="under" id="p2" aria-hidden="true"><h2>Und dann ist da noch etwas</h2><p>Für dich und Mami. Dafür brauchen wir das Licht aber woanders.</p></div>
+    <div class="leaf" id="p1"><div class="words"><h2>Deine neue Leselampe</h2><p>Zum Anklemmen direkt am Buch. Ab jetzt ist es egal, wie schlecht das Licht beim Bett ist.</p><p class="when">Sie kommt am Montag, 28.&nbsp;Dezember.</p></div></div>
     <svg class="lamp" viewBox="0 0 190 150" aria-hidden="true"><path class="beam" d="M22 52L-60 150h200L66 40z" fill="var(--glow)"/><path d="M142 104C176 30 110 4 62 32" fill="none" stroke="#10181a" stroke-width="9" stroke-linecap="round"/><path d="M142 104C176 30 110 4 62 32" fill="none" stroke="#4d5c5e" stroke-width="3" stroke-linecap="round"/><rect x="118" y="88" width="48" height="42" rx="8" fill="#10181a"/><rect x="124" y="93" width="36" height="7" rx="3" fill="#4d5c5e"/><g transform="rotate(-20 44 42)"><rect x="8" y="30" width="72" height="20" rx="10" fill="#10181a"/><rect x="14" y="44" width="60" height="7" rx="3.5" fill="var(--glow)"/></g></svg>
   </div>
   <div class="panel">
@@ -117,9 +122,10 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
   </div>
 </section>
 
+<div id="fade"></div>
 <section id="stage" class="scene" hidden>
   <svg class="bg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-    <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#0c2f3c"/><stop offset="1" stop-color="#2d7a6b"/></linearGradient><linearGradient id="sp" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff0b8" stop-opacity=".75"/><stop offset="1" stop-color="#fff0b8" stop-opacity=".12"/></linearGradient></defs>
+    <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#0c2f3c"/><stop offset="1" stop-color="#2d7a6b"/></linearGradient><linearGradient id="sp" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff0b8" stop-opacity="0"/><stop offset=".2" stop-color="#fff0b8" stop-opacity=".04"/><stop offset=".42" stop-color="#fff0b8" stop-opacity=".6"/><stop offset="1" stop-color="#fff0b8" stop-opacity=".12"/></linearGradient></defs>
     <path fill="url(#sky)" d="M0 0h1200v800H0z"/>
     <g fill="#17594a"><circle cx="90" cy="330" r="190"/><circle cx="330" cy="240" r="150"/><circle cx="860" cy="250" r="160"/><circle cx="1110" cy="320" r="200"/></g>
     <path fill="#0a3529" d="M380 190h440v500H380z"/><path fill="#fff0b8" opacity=".16" d="M600 0L400 700h400z"/>
@@ -145,7 +151,7 @@ pick('cols',i=>room.style.setProperty('--glow',cols[i][1]));
 pick('bris',n=>room.style.setProperty('--b',[0,.2,.38,.56,.75,1][n]));
 $('flakes').innerHTML=[[470,210],[505,250],[560,205],[575,300],[620,270],[480,310],[610,330],[530,225]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3"/>`).join('');
 $('bulbs').innerHTML=Array.from({length:25},(_,i)=>{const x=i*50,t=(x%600)/600,s=x<600?1:-1;return `<circle cx="${x}" cy="${218+s*180*t*(1-t)}" r="7"/>`}).join('');
-const folds=x=>Array.from({length:6},(_,i)=>`<path fill="${i%2?'#9c1824':'#c42a36'}" d="M${x+i*50} 150h51v545q-25 12-51 0z"/>`).join('');
+const folds=x=>Array.from({length:6},(_,i)=>`<path fill="${i%2?'#9c1824':'#c42a36'}" d="M${x+i*50} 172h51v523q-25 12-51 0z"/>`).join('');
 $('cl').innerHTML=folds(300);$('cr').innerHTML=folds(600);
 $('mid').innerHTML=[['Papi',7],['Mami',8]].map(([w,p])=>`<div class="ticket"><div><b>Alex Kristan</b>Theater im Park am Belvedere<br>Donnerstag, 16. September 2027<br>19.30 Uhr, Block J, Reihe 32</div><div class="stub"><span>${w}</span><strong>${p}</strong><span>Platz</span></div></div>`).join('');
 const bottle=(x,c,l,i,cap)=>`<g class="d" style="--i:${i}"><path fill="${c}" d="M${x+17} 22h16v28q15 12 15 32v82q0 10-10 10H${x+12}q-10 0-10-10V82q0-20 15-32z"/><path fill="#fff" opacity=".35" d="M${x+9} 84q0-14 8-22v100h-8z"/><path fill="#fffdf6" d="M${x+2} 96h46v42H${x+2}z"/><path fill="${cap}" d="M${x+15} 12h20v14H${x+15}z"/><text x="${x+25}" y="121" text-anchor="middle" font-size="13" font-family="Literata,serif" fill="#1b2a2a">${l}</text></g>`;
@@ -166,13 +172,20 @@ const drop=()=>{if(y0===null)return;y0=null;cord.classList.remove('drag');cord.s
 cord.addEventListener('pointerup',drop);cord.addEventListener('pointercancel',drop);
 cord.addEventListener('click',()=>{if(skip)return;cord.style.setProperty('--pull','45px');setTimeout(()=>cord.style.setProperty('--pull','0px'),150);light()});
 
-$('next').addEventListener('click',()=>{room.classList.add('turn');setTimeout(()=>{room.hidden=true;stage.hidden=false;scrollTo(0,0);$('t2').focus()},850)});
+let busy=false;
+const go=(fn)=>{busy=true;$('fade').classList.add('full');setTimeout(()=>{fn();scrollTo(0,0);setTimeout(()=>{$('fade').classList.remove('full');busy=false},250)},950)};
+const page=n=>{room.classList.toggle('turn',n===2);$('p1').setAttribute('aria-hidden',n===2);$('p2').setAttribute('aria-hidden',n!==2);$('next').textContent=n===2?'Licht auf die Bühne':'Umblättern'};
+$('next').addEventListener('click',()=>{
+  if(busy)return;
+  if(!room.classList.contains('turn')){busy=true;page(2);setTimeout(()=>busy=false,1200);return}
+  click(420);go(()=>{room.hidden=true;stage.hidden=false;$('t2').focus({preventScroll:true})});
+});
 let step=0;
 $('act').addEventListener('click',()=>{
-  click(500);step++;
+  if(busy)return;click(500);step++;
   if(step===1){stage.classList.add('open');$('mid').removeAttribute('aria-hidden');$('t2').textContent='Ein Abend zu zweit';$('s2').textContent='Du und Mami bei Alex Kristan, unter freiem Himmel.';$('act').textContent='Und zu trinken?'}
   else if(step===2){stage.classList.add('cheers');$('t2').textContent='Prost, ihr zwei!';$('s2').textContent='Frohe Weihnachten, euer Vincent';$('act').textContent='Nochmal auspacken';$('act').className='quiet'}
-  else{step=0;stage.classList.remove('open','cheers');stage.hidden=true;room.hidden=false;room.classList.remove('turn');if(room.classList.contains('on'))light();$('t2').textContent='Licht kann noch mehr';$('s2').textContent='Da ist noch etwas für dich und Mami.';$('act').textContent='Vorhang auf';$('act').className='go';$('mid').setAttribute('aria-hidden','true');scrollTo(0,0);$('t1').focus()}
+  else go(()=>{step=0;stage.classList.remove('open','cheers');stage.hidden=true;room.hidden=false;page(1);if(room.classList.contains('on'))light();$('t2').textContent='Licht kann noch mehr';$('s2').textContent='Da ist noch etwas für dich und Mami.';$('act').textContent='Vorhang auf';$('act').className='go';$('mid').setAttribute('aria-hidden','true');$('t1').focus({preventScroll:true})});
 });
 }
 </script>
